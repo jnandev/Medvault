@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedVault | Private Medical Proofs on Polygon zkEVM</title>
+    <meta
+      name="description"
+      content="MedVault is a premium web3 dApp for encrypting medical files locally, generating private proofs in-browser, and verifying claims through a Polygon zkEVM-ready architecture."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top">
+          <span class="brand-mark">M</span>
+          <span class="brand-copy">
+            <strong>MedVault</strong>
+            <small>Private Health Credentials</small>
+          </span>
+        </a>
+
+        <nav class="nav">
+          <a href="#dashboard">Dashboard</a>
+          <a href="#verifier">Verifier</a>
+          <a href="#contracts">Contracts</a>
+          <a href="#architecture">Architecture</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <span id="networkBadge" class="status-pill muted">Demo network</span>
+          <button id="walletButton" class="button button-ghost">Connect Wallet</button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Polygon zkEVM • Lit-ready Encryption • Noir-ready Proof UX</p>
+            <h1>Private medical verification with a premium web3 feel.</h1>
+            <p class="hero-text">
+              MedVault encrypts records on-device, prepares registry artifacts for decentralized
+              storage, and generates selective proof packages in the browser so verifiers only see
+              the claim outcome they are allowed to request.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button" href="#dashboard">Launch Patient Flow</a>
+              <a class="button button-secondary" href="#verifier">Open Verifier Portal</a>
+            </div>
+
+            <div class="hero-stats">
+              <article>
+                <strong>Client-only</strong>
+                <span>File encryption and proof prep</span>
+              </article>
+              <article>
+                <strong>Registry-ready</strong>
+                <span>Wallet-linked encrypted record metadata</span>
+              </article>
+              <article>
+                <strong>Verifier-safe</strong>
+                <span>Claim-only disclosure model</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="hero-panel reveal">
+            <div class="glass-card hero-orbit">
+              <div class="panel-heading">
+                <span>Operational State</span>
+                <span id="stackModeBadge" class="status-pill">Local secure mode</span>
+              </div>
+
+              <div class="orbit-grid">
+                <article>
+                  <h3>1. Encrypt</h3>
+                  <p>Local AES-GCM pipeline with Lit-compatible integration hooks.</p>
+                </article>
+                <article>
+                  <h3>2. Register</h3>
+                  <p>Deterministic CID package and simulated registry write payload.</p>
+                </article>
+                <article>
+                  <h3>3. Prove</h3>
+                  <p>Challenge-aware claim generation that mirrors Noir input/output flow.</p>
+                </article>
+                <article>
+                  <h3>4. Verify</h3>
+                  <p>Verifier badge is gated by proof validity and record linkage.</p>
+                </article>
+              </div>
+
+              <div class="hero-ledger">
+                <div>
+                  <span>Patient Wallet</span>
+                  <strong id="heroWallet">Not connected</strong>
+                </div>
+                <div>
+                  <span>Proof Engine</span>
+                  <strong id="heroEngine">Browser secure compute</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="overview-grid reveal">
+          <article class="glass-card spotlight-card">
+            <span class="card-kicker">Audit Snapshot</span>
+            <h2>Recovered from the live deploy, then upgraded.</h2>
+            <p>
+              The previous version already had a clean static prototype. This rebuild keeps that
+              design intent while modularizing the code and making the flows more production-shaped.
+            </p>
+          </article>
+          <article class="glass-card">
+            <span class="card-kicker">What Changed</span>
+            <h2>Cleaner structure and deeper product logic.</h2>
+            <p>
+              Wallet state, storage, cryptography, proof logic, verifier requests, and UI rendering
+              are now separated into dedicated modules for easier extension.
+            </p>
+          </article>
+          <article class="glass-card">
+            <span class="card-kicker">Web3 Readiness</span>
+            <h2>Ready to swap demo adapters for real stack providers.</h2>
+            <p>
+              The app now exposes explicit integration points for Lit Protocol, IPFS upload, Noir
+              proof generation, and on-chain verifier calls.
+            </p>
+          </article>
+        </section>
+
+        <section id="dashboard" class="app-section">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Patient Dashboard</p>
+            <h2>Encrypt, package, register, and prove from the browser.</h2>
+          </div>
+
+          <div class="app-grid app-grid-wide">
+            <article class="glass-card reveal">
+              <div class="panel-heading">
+                <h3>Patient Identity</h3>
+                <span id="walletStatus" class="status-pill muted">Wallet not connected</span>
+              </div>
+              <div class="form-grid compact">
+                <label>
+                  Full name
+                  <input id="patientName" type="text" placeholder="Aarav Sharma" />
+                </label>
+                <label>
+                  Date of birth
+                  <input id="patientDob" type="date" />
+                </label>
+                <label>
+                  Vaccination status
+                  <select id="patientVaccination">
+                    <option value="vaccinated">Vaccinated</option>
+                    <option value="not_vaccinated">Not vaccinated</option>
+                  </select>
+                </label>
+                <label>
+                  Record note
+                  <input id="recordNote" type="text" placeholder="Annual physical 2026" />
+                </label>
+              </div>
+
+              <div class="inline-metrics">
+                <div>
+                  <span>Connected chain</span>
+                  <strong id="patientChain">Polygon zkEVM demo</strong>
+                </div>
+                <div>
+                  <span>Registry route</span>
+                  <strong>Encrypted CID package</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card reveal">
+              <div class="panel-heading">
+                <h3>File Upload & Encryption</h3>
+                <span class="status-pill">Client-side secure</span>
+              </div>
+              <label class="upload-zone" for="recordFile">
+                <input id="recordFile" type="file" />
+                <span>Drop a medical record or choose a file</span>
+                <small>Encryption happens locally before any future IPFS or chain step.</small>
+              </label>
+
+              <div class="toggle-row">
+                <label class="checkbox-row">
+                  <input id="litModeToggle" type="checkbox" />
+                  <span>Prefer Lit Protocol adapter when available</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="downloadBundleToggle" type="checkbox" checked />
+                  <span>Download encrypted bundle after registration</span>
+                </label>
+              </div>
+
+              <button id="encryptButton" class="button full-width">Encrypt & Register Record</button>
+              <div id="encryptionResult" class="result-card hidden"></div>
+            </article>
+          </div>
+
+          <div class="app-grid">
+            <article class="glass-card reveal">
+              <div class="panel-heading">
+                <h3>Generate Proof</h3>
+                <span id="proofEngineBadge" class="status-pill">Noir-style local mode</span>
+              </div>
+              <div class="form-grid compact">
+                <label>
+                  Proof request
+                  <select id="proofType">
+                    <option value="age_over_18">Age &gt; 18</option>
+                    <option value="vaccinated">Vaccination status</option>
+                  </select>
+                </label>
+                <label>
+                  Challenge reference
+                  <input id="proofChallenge" type="text" placeholder="REQ-2026-041" />
+                </label>
+              </div>
+              <button id="generateProofButton" class="button full-width">Generate Claim Proof</button>
+              <div id="proofResult" class="result-card hidden"></div>
+            </article>
+
+            <article class="glass-card reveal">
+              <div class="panel-heading">
+                <h3>Encrypted Registry</h3>
+                <span id="recordCount" class="status-pill muted">0 records</span>
+              </div>
+              <div id="registryList" class="list-shell empty-state">No encrypted records yet.</div>
+            </article>
+          </div>
+
+          <div class="app-grid">
+            <article class="glass-card reveal">
+              <div class="panel-heading">
+                <h3>Transaction & Export Log</h3>
+                <span id="activityCount" class="status-pill muted">0 events</span>
+              </div>
+              <div id="activityList" class="list-shell empty-state">No activity yet.</div>
+            </article>
+
+            <article class="glass-card reveal">
+              <div class="panel-heading">
+                <h3>Registry Payload Preview</h3>
+                <span class="status-pill">Contract-ready shape</span>
+              </div>
+              <pre id="payloadPreview" class="payload-preview">Waiting for encrypted record package...</pre>
+            </article>
+          </div>
+        </section>
+
+        <section id="verifier" class="app-section">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Verifier Portal</p>
+            <h2>Turn proof requests into a clean verified badge.</h2>
+          </div>
+
+          <div class="app-grid">
+            <article class="glass-card reveal">
+              <div class="panel-heading">
+                <h3>Verification Request</h3>
+                <span class="status-pill">Third-party claim flow</span>
+              </div>
+              <div class="form-grid compact">
+                <label>
+                  Organization
+                  <input id="verifierOrg" type="text" placeholder="Northstar Fitness" />
+                </label>
+                <label>
+                  Verify claim
+                  <select id="verifyType">
+                    <option value="age_over_18">Age &gt; 18</option>
+                    <option value="vaccinated">Vaccination status</option>
+                  </select>
+                </label>
+                <label>
+                  Wallet
+                  <input id="verifierWallet" type="text" placeholder="0xVerifier..." />
+                </label>
+                <label>
+                  Request ID
+                  <input id="verifierRequestId" type="text" placeholder="REQ-2026-041" />
+                </label>
+              </div>
+              <button id="createRequestButton" class="button button-secondary full-width">
+                Create Proof Request
+              </button>
+              <button id="verifyButton" class="button full-width">Run On-Chain Verification</button>
+              <div id="verificationResult" class="result-card hidden"></div>
+            </article>
+
+            <article class="glass-card reveal">
+              <div class="panel-heading">
+                <h3>Proofs & Requests</h3>
+                <span id="proofCount" class="status-pill muted">0 proofs</span>
+              </div>
+              <div id="proofList" class="list-shell empty-state">No generated proofs yet.</div>
+            </article>
+          </div>
+        </section>
+
+        <section id="contracts" class="contracts-section reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Smart Contract Layer</p>
+            <h2>Shaped for Polygon zkEVM contracts and verifier handoff.</h2>
+          </div>
+
+          <div class="overview-grid">
+            <article class="glass-card">
+              <span class="card-kicker">MedVault Registry</span>
+              <h3>Encrypted record index</h3>
+              <p>
+                Stores patient wallet references and encrypted file CIDs. The current UI emits a
+                payload already shaped like a registry write call.
+              </p>
+              <code>registerRecord(address patient, string cid, bytes32 digest)</code>
+            </article>
+            <article class="glass-card">
+              <span class="card-kicker">Verifier Contract</span>
+              <h3>Noir or Circom compatible endpoint</h3>
+              <p>
+                Proof verification takes a proof payload plus public signals, then returns a
+                boolean trust outcome that drives the verifier badge.
+              </p>
+              <code>verifyProof(bytes proof, bytes32[] publicInputs)</code>
+            </article>
+            <article class="glass-card">
+              <span class="card-kicker">Access Control</span>
+              <h3>Lit-style gating and delegation</h3>
+              <p>
+                Encrypted assets can later be unlocked with Lit access control conditions without
+                changing the patient-side interaction model.
+              </p>
+              <code>accessControlConditions + encryptedSymmetricKey</code>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="architecture-section reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Architecture Notes</p>
+            <h2>Cleaner project structure and integration boundaries.</h2>
+          </div>
+
+          <div class="architecture-layout">
+            <article class="glass-card">
+              <h3>Recovered + audited</h3>
+              <p>
+                The live deploy matched a three-file static app. The rebuild keeps that deployment
+                simplicity but splits logic into dedicated modules under <code>scripts/</code>.
+              </p>
+            </article>
+            <article class="glass-card">
+              <h3>Current functionality</h3>
+              <p>
+                Wallet connect, local encryption, registry payload generation, proof generation,
+                verifier requests, and verification all work in-browser today.
+              </p>
+            </article>
+            <article class="glass-card">
+              <h3>Next production swaps</h3>
+              <p>
+                Replace the local adapters with real Lit SDK encryption, IPFS upload, Noir proof
+                generation, and contract calls via ethers without redesigning the frontend.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="listItemTemplate">
+      <article class="list-item">
+        <div>
+          <strong class="item-title"></strong>
+          <p class="item-meta"></p>
+        </div>
+        <span class="item-badge"></span>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
