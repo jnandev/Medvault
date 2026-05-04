@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "app": "MedVault",
+    "network": "Polygon zkEVM Cardona",
+    "version": 1
+  },
+  "records": [
+    {
+      "id": "14c6cfde-9f9b-4013-b6c4-212d1b22262d",
+      "name": "jnandev",
+      "dob": "2026-05-05",
+      "vaccination": "vaccinated",
+      "note": "annual",
+      "fileName": "Screenshot 2026-05-04 at 11.54.42 PM.png",
+      "wallet": "0xa0e8c2c394b0729f9cb6d90db8f6cb867656af00",
+      "cid": "bafy288ded451dce6a92152a3868d0b9453d",
+      "digest": "288ded451dce6a92152a3868d0b9453d2e5b0c9fc0318ca1290f2284823340b6",
+      "keyHint": "9d961b1d3884c7a01d8c4781",
+      "iv": "5c1d4f277651c3eb370edff4",
+      "cipherSize": 2173322,
+      "encryptionMode": "local",
+      "encryptedSymmetricKey": "59c9a878507d260332ac2c2108834f48cfc0206bdf99b2e3f961cc0cb7924656",
+      "accessControl": [
+        {
+          "contractAddress": "",
+          "standardContractType": "",
+          "chain": "polygonzkEVM",
+          "method": "",
+          "parameters": [
+            ":userAddress"
+          ],
+          "returnValueTest": {
+            "comparator": "=",
+            "value": "0xa0e8c2c394b0729f9cb6d90db8f6cb867656af00"
+          }
+        }
+      ],
+      "createdAt": "2026-05-04T18:43:12.395Z",
+      "registryPayload": {
+        "contract": "MedVaultRegistry",
+        "method": "registerRecord",
+        "chain": "0x5a2",
+        "args": {
+          "patient": "0xa0e8c2c394b0729f9cb6d90db8f6cb867656af00",
+          "cid": "bafy288ded451dce6a92152a3868d0b9453d",
+          "digest": "288ded451dce6a92152a3868d0b9453d2e5b0c9fc0318ca1290f2284823340b6"
+        },
+        "metadata": {
+          "fileName": "Screenshot 2026-05-04 at 11.54.42 PM.png",
+          "note": "annual",
+          "encryptionMode": "local",
+          "iv": "5c1d4f277651c3eb370edff4",
+          "keyHint": "9d961b1d3884c7a01d8c4781"
+        }
+      }
+    }
+  ],
+  "proofs": [
+    {
+      "id": "25296936-43ee-4200-8b0a-ac8ed3fd2af5",
+      "type": "age_over_18",
+      "holder": "jnandev",
+      "wallet": "0xa0e8c2c394b0729f9cb6d90db8f6cb867656af00",
+      "challengeId": "REQ-2026-AUTO",
+      "publicSignals": [
+        "claim:age_over_18",
+        "challenge:REQ-2026-AUTO",
+        "age_bucket:minor",
+        "result:false"
+      ],
+      "proofHash": "550d81c34e4f9f05e629a560f4bbae79b6cf1f343930cd33d438d4c646935a64",
+      "proofBlob": "a4978479306470d3aaecd2e7c95e653c511d8eb2088bcb8c72f31d470448c794",
+      "circuit": "medvault_claims",
+      "engine": "local",
+      "verified": false,
+      "createdAt": "2026-05-04T18:43:28.478Z"
+    }
+  ],
+  "requests": [],
+  "activity": [
+    {
+      "id": "mv-sxpkcwpx",
+      "createdAt": "2026-05-04T18:43:28.490Z",
+      "title": "Proof package stored",
+      "description": "jnandev generated age_over_18 with local.",
+      "badge": "Proof"
+    },
+    {
+      "id": "mv-4830d4ko",
+      "createdAt": "2026-05-04T18:43:12.425Z",
+      "title": "Encrypted record stored",
+      "description": "Screenshot 2026-05-04 at 11.54.42 PM.png prepared for registry sync.",
+      "badge": "Registry"
+    },
+    {
+      "id": "seed-activity-1",
+      "title": "Backend restored",
+      "description": "MedVault is ready to accept encrypted records, requests, proofs, and verification runs.",
+      "badge": "System",
+      "createdAt": "2026-05-05T00:00:00.000Z"
+    }
+  ]
+}

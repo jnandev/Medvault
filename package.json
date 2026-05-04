@@ -1,0 +1,11 @@
+{
+  "name": "medvault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MedVault local backend and premium frontend for private medical verification.",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node --check server.js && find scripts -name '*.js' -print0 | xargs -0 -n1 node --check",
+    "test": "node --check server.js && find scripts -name '*.js' -print0 | xargs -0 -n1 node --check"
+  }
+}
